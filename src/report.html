@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>DocGit · Review</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f1;margin:0;color:#182f30;font:16px/1.55 system-ui}main,header{max-width:1160px;margin:auto;padding:24px 4%}header{display:flex;justify-content:space-between;border-bottom:1px solid #bfcac5}b,legend{font-weight:650}h1{font:44px Georgia;margin:0}p{max-width:76ch}small,summary{color:#375c59}button,input[type=search],select{padding:10px;border:1px solid #afbfbd;background:white;font:inherit;border-radius:6px}button{background:#105c51;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:default}nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}fieldset,details{margin:16px 0;border:1px solid #cad5cf;background:white;border-radius:9px;min-width:0;padding:16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}label{background:#f5f7f6;padding:14px;border-radius:6px;overflow-wrap:anywhere}label:has(:checked){outline:2px solid #15826e;background:#edf9f3}label div{white-space:pre-wrap;font:18px/1.6 Georgia;margin-top:12px}ins{background:#bbefd5}del{background:#ffdbd2;color:#892f19}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}#state{color:#7c391c} @media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+<header><b>DocGit / Review</b><small>Offline copy · v0.12</small></header>
+<main><h1>Compare drafts</h1><p id="stats"></p><small id="warning"></small>
+<nav><input id="search" type="search" placeholder="Find text" aria-label="Find text"><select id="filter" aria-label="Filter"><option value="">All changes</option><option>conflict</option><option>ambiguous</option><option>left</option><option>right</option><option>both</option></select><button id="save">Save decisions</button></nav>
+<div id="state"></div><section id="cards"></section><section id="extra"></section></main>
+<script type="application/json" id="data">__REPORT__</script>
+<script>
+const el=id=>document.getElementById(id),d=JSON.parse(el('data').textContent);
+const add=(root,tag,text='')=>{const n=document.createElement(tag);n.textContent=text;root.append(n);return n};
+const rows=[...d.changes,...d.table_changes.filter(c=>c.table),...d.style_changes,...d.image_changes,...d.link_changes], choices=rows.map(()=>null);
+const count=(n,label)=>n+' '+label+(n===1?'':'s');
+el('stats').textContent=[count(rows.length,'change'),count(rows.filter(c=>c.kind==='conflict').length,'conflict'),count(d.possible_moves.length,'possible move')].join(' · ');
+el('warning').textContent=d.warning+(rows.some(c=>c.move_group)?' Matching move numbers share a choice. Other edits remain independent.':'');
+function update(){
+const remaining=choices.filter(x=>!x).length;
+el('state').textContent=d.draft_blocked?'Read-only review · '+d.draft_blocked:count(remaining,'decision')+' remaining. Save the JSON to use with docgit draft.';
+el('save').disabled=!!d.draft_blocked||remaining>0;
+}
+const cards=rows.map((c,i)=>{
+const box=add(el('cards'),'fieldset');
+add(box,'legend',(c.links?'External web links (choose as a set)':c.image?'Image digest · '+c.image:c.table?'Table '+c.table+' / row '+c.row+' / cell '+c.column:'Paragraph '+c.base_start)+' · '+c.kind+(c.styles?' · formatting':'')+(c.move_group?' · move '+c.move_group:''));
+if(c.kind==='conflict'||c.kind==='ambiguous')box.style.borderColor='#c28055';
+const grid=add(box,'div');grid.className='grid';
+for(const side of (c.combined?['base','left','right','combined']:['base','left','right'])){
+const label=add(grid,'label'); if(side==='combined')label.style.gridColumn='1 / -1';
+if(!d.draft_blocked){
+const radio=add(label,'input');radio.type='radio';radio.name='choice'+i;
+radio.onchange=()=>{
+choices[i]=side;
+if(c.move_group)rows.forEach((other,j)=>{
+if(other.move_group===c.move_group){
+choices[j]=side;
+document.getElementsByName('choice'+j)[['base','left','right'].indexOf(side)].checked=true;
+}});
+update()};
+}
+add(label,'b',side.toUpperCase());
+const line=add(label,'div');
+if(c.words?.[side])for(const [op,t] of c.words[side])add(line,op==='delete'?'del':op==='insert'?'ins':'span',t);
+else line.textContent=c[side].length?c[side].join('\n')||' ': '— Absent —';
+if(c.styles)add(label,'pre',c.styles[side].length?JSON.stringify(c.styles[side],null,2):'No explicit styling detected');
+}
+return box;
+});
+function filter(){cards.forEach((box,i)=>box.hidden=(el('filter').value&&rows[i].kind!==el('filter').value)||!box.textContent.toLowerCase().includes(el('search').value.toLowerCase()))}
+el('filter').onchange=el('search').oninput=filter;
+for(const [title,info] of [['Comments, image links and table spans',d.annotations],['Possible moves',d.possible_moves],['Tables requiring review',d.table_changes.filter(c=>!c.table)],['Formatting',d.formatting],['Tracked revisions',d.tracked_changes],['Package changes',d.changed_parts]]){
+if(!info||info.length===0)continue;
+const panel=add(el('extra'),'details');add(panel,'summary',title);add(panel,'pre',JSON.stringify(info,null,2));
+}
+el('save').onclick=()=>{
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({review_id:d.review_id,choices})],{type:'application/json'}));a.download='decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+update();
+</script></html>

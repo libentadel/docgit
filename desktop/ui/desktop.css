@@ -1,0 +1,493 @@
+/* The two entry screens use the same type, color and density as the reader. */
+.home {
+  display: grid;
+  overflow: auto;
+  padding: 5vh 6vw;
+  align-items: center;
+}
+.start {
+  width: min(1080px, 100%);
+  margin: auto;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: min(8vw, 100px);
+}
+.introText {
+  min-width: 0;
+}
+.introText .label,
+.exampleLink {
+  color: var(--ink);
+  font-weight: 600;
+}
+.introText h1 {
+  font: 530 clamp(44px, 4.9vw, 74px) / 1.04 var(--serif);
+  letter-spacing: -0.057em;
+  margin: 20px 0;
+}
+.introText p,
+.example p,
+.newVault p,
+.selection p,
+.ledgerDec p {
+  color: var(--soft);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.introText p {
+  font-size: 17px;
+  max-width: 400px;
+}
+.introText .row {
+  justify-content: flex-start;
+  margin-top: 30px;
+}
+.introText .row button {
+  min-height: 44px;
+  padding: 0 20px;
+}
+.resume {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 20px 0;
+  display: flex;
+  width: min(380px, 100%);
+  text-align: left;
+  gap: 16px;
+}
+.resume span {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.resume b,
+.filename span,
+.node b,
+.source b,
+.person span:not(.avatar) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.filename span {
+  max-width: min(15vw, 225px);
+}
+.example {
+  border: 1px solid var(--line);
+  padding: 30px;
+  background: var(--side);
+  border-radius: 5px;
+  box-shadow: var(--edge);
+}
+.example .landscape {
+  margin: 22px 0 24px;
+  aspect-ratio: 2.15;
+}
+.example h2,
+.newVault h2,
+.docHeader h2 {
+  font: 550 36px/1.2 var(--serif);
+  letter-spacing: -1.4px;
+}
+.example p {
+  font-size: 15px;
+  margin: 10px 0 20px;
+}
+.exampleLink {
+  gap: 12px;
+}
+.exampleLink:hover {
+  text-decoration: underline;
+}
+.library {
+  display: grid;
+  grid-template-columns: clamp(225px, 22vw, 350px) minmax(0, 1fr);
+}
+.library > aside,
+.libBody {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.library > aside {
+  border-right: 1px solid var(--line);
+  background: var(--side);
+}
+.libraryList,
+.records {
+  overflow: auto;
+  flex: 1;
+}
+.libraryList {
+  padding: 0 12px 20px;
+}
+.library > aside h2 {
+  margin: 24px;
+}
+.actions {
+  display: grid;
+  padding: 14px;
+  border-top: 1px solid var(--line);
+}
+.actions button {
+  min-height: 40px;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0 12px;
+}
+.actions button:hover {
+  background: var(--hover);
+}
+.libBody {
+  width: min(1060px, 100%);
+  margin: 0 auto;
+  padding: clamp(22px, 3.5vw, 60px);
+}
+.newVault {
+  margin: auto;
+  text-align: center;
+  max-width: 415px;
+}
+.newVault h2 {
+  margin: 22px 0 12px;
+}
+.newVault p {
+  font-size: 16px;
+}
+.newVault button {
+  margin: 26px auto;
+  min-height: 42px;
+}
+.newVault > .ico {
+  color: var(--ink);
+}
+.docHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  gap: 15px;
+}
+.docHeader h2 {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  font-size: clamp(26px, 2.5vw, 38px);
+  max-height: 2.5em;
+  overflow: auto;
+}
+.selection {
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.selectCopies {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 14px;
+  align-items: end;
+}
+.selectCopies label,
+.caption {
+  display: block;
+  font-size: 13px;
+  font-weight: 560;
+}
+.selectCopies select,
+.caption input {
+  display: block;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--r);
+  width: 100%;
+  font: 450 14px var(--ui);
+  padding: 0 10px;
+  height: 40px;
+  margin-top: 8px;
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+.caption small {
+  margin-left: 5px;
+  font-weight: 400;
+}
+.selectCopies button {
+  min-height: 40px;
+}
+.selection p {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.revision {
+  display: flex;
+  align-items: center;
+  padding: 17px 2px;
+  border-bottom: 1px solid var(--line);
+  gap: 15px;
+}
+.revision .mono {
+  min-width: 36px;
+  color: var(--ink);
+}
+.revision .entry b {
+  font-size: 16px;
+}
+.revision .quiet {
+  color: var(--ink);
+}
+#busy:not([hidden]) {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  z-index: 25;
+  inset: 0;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  font-size: 18px;
+  font-weight: 540;
+}
+.exportBar {
+  display: flex;
+  padding: 14px 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--soft);
+  border-top: 1px solid var(--line);
+}
+.detailsPanel {
+  width: min(760px, 90vw);
+}
+details {
+  border-block-start: 1px solid var(--line);
+  padding: 14px 0;
+}
+summary {
+  font-weight: 570;
+  cursor: pointer;
+}
+pre {
+  white-space: pre-wrap;
+  background: var(--side);
+  padding: 15px;
+  max-height: 44vh;
+  overflow: auto;
+  font: 12px/1.6 var(--mono);
+}
+.digest {
+  font: 12px/1.55 var(--mono);
+  margin: 8px 0 23px;
+  display: block;
+  color: var(--soft);
+}
+.verbatim,
+.fixedCell {
+  white-space: pre-wrap;
+}
+.absent,
+.property,
+.fixedCell small {
+  font: 500 12px/1.45 var(--ui);
+  color: var(--muted);
+}
+.property {
+  display: block;
+  margin: 6px 0;
+}
+.fixedCell small {
+  margin-right: 12px;
+}
+.fixedCell {
+  border-bottom: 1px solid var(--line);
+  padding: 5px 0;
+}
+.docTable {
+  margin: 20px 0;
+}
+.docTable h3 {
+  font-size: 1.2em;
+}
+.paper,
+.dialogbody,
+.entry,
+.trinfo,
+.option,
+.person,
+.ledgerGrid,
+.ledgerDec,
+.inspect {
+  overflow-wrap: anywhere;
+}
+.option,
+.optionlist,
+.option > *,
+.optop b,
+.ledgerGrid > *,
+.proposal > *,
+.paired,
+.panes {
+  min-width: 0;
+}
+.option {
+  grid-template-columns: minmax(0, 1fr);
+}
+.chosen .radio,
+.radio {
+  flex: none;
+}
+mark.combined {
+  background: var(--tint);
+  color: var(--ink);
+}
+.optionlist .option {
+  padding-block: 11px;
+  gap: 6px;
+}
+.inspect .decBottom {
+  position: sticky;
+  bottom: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  z-index: 1;
+}
+.ledgerDec p {
+  margin-top: 14px;
+}
+.ledgerGrid.line {
+  scroll-margin-top: 45px;
+}
+.ledgerGrid.legend,
+.ledgerGrid.line {
+  overflow-wrap: anywhere;
+}
+.ledgerGrid .digest {
+  margin: 0;
+}
+.node b,
+.source b {
+  display: block;
+  max-width: 130px;
+}
+.source b {
+  max-width: 120px;
+}
+.step {
+  flex: none;
+}
+.pin {
+  min-width: 22px;
+  width: auto;
+  padding: 0 3px;
+}
+.pin:not(.pdone) {
+  font-size: 11px;
+}
+.qitem .order {
+  width: auto;
+  min-width: 18px;
+}
+.queue .switcher {
+  gap: 14px;
+}
+.running {
+  gap: 12px;
+}
+.running span:last-child {
+  white-space: nowrap;
+}
+@media (max-width: 1190px) {
+  .filename span {
+    max-width: 132px;
+  }
+  .node b {
+    max-width: 108px;
+  }
+  .start {
+    gap: 40px;
+  }
+  .home {
+    padding: 5vh 5vw;
+  }
+  .example {
+    padding: 22px;
+  }
+  .libBody {
+    padding: 24px;
+  }
+  .introText .row button {
+    padding: 0 13px;
+  }
+  .selectCopies {
+    gap: 8px;
+  }
+}
+@media (max-width: 1040px) {
+  .revision {
+    gap: 8px;
+  }
+  .revision .mono {
+    min-width: 25px;
+  }
+  .revision button {
+    padding: 0 8px;
+  }
+  .node b,
+  .source b {
+    max-width: 99px;
+  }
+  .trace .paper {
+    padding-inline: 40px;
+  }
+  .introText .row button {
+    padding: 0 10px;
+  }
+  .example h2 {
+    font-size: 30px;
+  }
+  .pairfoot {
+    padding: 0 15px;
+    gap: 10px;
+  }
+  .pairfoot .row span,
+  .pairfoot .row .vline {
+    display: none;
+  }
+  .right .outlined span {
+    display: none;
+  }
+  .selection p {
+    font-size: 12px;
+  }
+}
+
+.docPicture {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  margin: 18px auto;
+}
+[data-theme='dark'] .docPicture {
+  filter: brightness(0.88);
+}
+.option .docPicture,
+.ledgerGrid .docPicture {
+  max-height: 120px;
+  margin: 5px auto;
+}
+.docHeader h2 {
+  overflow: hidden;
+}
+.docHeader > div {
+  min-width: 0;
+}
+.docHeader .label {
+  display: block;
+}
+.libraryList .qitem > .ico {
+  color: var(--ink);
+}

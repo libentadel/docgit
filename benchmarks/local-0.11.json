@@ -1,0 +1,84 @@
+{
+  "platform": "Linux-7.3.4-arch1-1-x86_64-with-glibc2.44",
+  "version": "docgit 0.11.0",
+  "results": [
+    {
+      "kind": "text",
+      "original_bytes": 334599,
+      "restored": 100,
+      "chunks": 300,
+      "database_bytes": 278528,
+      "dictionary_chunks": 297,
+      "objects": 100,
+      "payload_bytes": 151690,
+      "revisions": 100,
+      "schema": 3,
+      "ms": {
+        "capture": {
+          "median": 3.66,
+          "p95": 6.56
+        },
+        "restore": {
+          "median": 2.38,
+          "p95": 4.82
+        },
+        "review": {
+          "median": 7.84,
+          "p95": 11.93
+        }
+      }
+    },
+    {
+      "kind": "tables",
+      "original_bytes": 345870,
+      "restored": 100,
+      "chunks": 300,
+      "database_bytes": 294912,
+      "dictionary_chunks": 297,
+      "objects": 100,
+      "payload_bytes": 156638,
+      "revisions": 100,
+      "schema": 3,
+      "ms": {
+        "capture": {
+          "median": 3.65,
+          "p95": 6.54
+        },
+        "restore": {
+          "median": 2.39,
+          "p95": 4.28
+        },
+        "review": {
+          "median": 8.55,
+          "p95": 11.24
+        }
+      }
+    },
+    {
+      "kind": "media",
+      "original_bytes": 108478699,
+      "restored": 100,
+      "chunks": 306,
+      "database_bytes": 1359872,
+      "dictionary_chunks": 297,
+      "objects": 100,
+      "payload_bytes": 1240628,
+      "revisions": 100,
+      "schema": 3,
+      "ms": {
+        "capture": {
+          "median": 37.54,
+          "p95": 47.47
+        },
+        "restore": {
+          "median": 20.73,
+          "p95": 23.91
+        },
+        "review": {
+          "median": 86.83,
+          "p95": 97.16
+        }
+      }
+    }
+  ]
+}

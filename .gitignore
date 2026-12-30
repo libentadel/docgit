@@ -1,0 +1,22 @@
+# Local builds, test outputs and Python caches
+/target/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Documents, vaults, backups and review exports
+/vault/
+/vault-backup/
+/vault-upgraded/
+/vault-recovered/
+*.docx
+*.DOCX
+vault.sqlite
+vault.sqlite-*
+/review.html
+/decisions*.json
+
+# Local settings and redundant design archives
+.env
+.env.*
+/design-studies/DocGit-Templates.zip

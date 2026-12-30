@@ -1,0 +1,17 @@
+{
+  "version": "docgit 0.11.0",
+  "archive_sha256": "a0ddaa6b69027590db0813a6e8f1b84426770e59b6c00096483f04ce90b6672f",
+  "source": "https://github.com/python-openxml/python-docx/tree/v1.2.0",
+  "files": 46,
+  "restored": 46,
+  "unchanged_review": 46,
+  "identical_export": 44,
+  "review_only": {
+    "python-docx-1.2.0/features/steps/test_files/blk-paras-and-tables.docx": "nested table",
+    "python-docx-1.2.0/features/steps/test_files/tbl-props.docx": "ambiguous or complex structure"
+  },
+  "errors": {},
+  "edit_eligible": 28,
+  "edited": 28,
+  "edit_review_only": {}
+}

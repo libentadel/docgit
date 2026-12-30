@@ -1,0 +1,23 @@
+{
+  "revisions": 1000,
+  "matched_restores": 1000,
+  "seconds": 12.75,
+  "vault": {
+    "chunks": 3000,
+    "database_bytes": 2277376,
+    "dictionary_chunks": 2997,
+    "objects": 1000,
+    "payload_bytes": 1480529,
+    "revisions": 1000,
+    "schema": 3
+  },
+  "repacked": {
+    "chunks": 3000,
+    "database_bytes": 2277376,
+    "dictionary_chunks": 2997,
+    "objects": 1000,
+    "payload_bytes": 1480529,
+    "revisions": 1000,
+    "schema": 3
+  }
+}

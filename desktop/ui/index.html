@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' qrc:; img-src blob: data: qrc:; script-src qrc:; font-src qrc:">
+<title>DocGit</title>
+<link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>__ICONS__
+<symbol id="mark" viewBox="0 0 36 36"><path fill="currentColor" d="M3 9 16 2h6L9 9zM3 12h6v21H3zM12 9l13-7h6L18 9zM12 12h6v21h-6zM21 12h2a10.5 10.5 0 0 1 0 21h-2v-6h2a4.5 4.5 0 0 0 0-9h-2z"/></symbol>
+</defs></svg>
+<main id="app" aria-label="DocGit"></main>
+<dialog id="modal" aria-labelledby="modtitle"></dialog>
+<div role="status" id="message"></div>
+<div id="busy" role="status" hidden></div>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="model.js"></script>
+<script src="review.js"></script>
+<script src="app.js"></script>
+</body></html>
